@@ -46,6 +46,10 @@ class Settings(BaseSettings):
     rate_limit_incident_create_per_minute: int = 60
     rate_limit_export_per_minute: int = 15
 
+    # Optional startup loader for the non-sensitive college demo snapshot JSON
+    # (only populates an empty database; never overwrites existing records).
+    auto_load_demo_data: bool = False
+
     # Upload validation limits
     max_upload_bytes: int = 10 * 1024 * 1024  # 10 MB max per frame upload
 

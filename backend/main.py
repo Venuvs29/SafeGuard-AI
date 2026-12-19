@@ -35,7 +35,8 @@ from app.core.security import (
     load_configured_users,
     ticket_store,
 )
-from app.database.session import Base, engine
+from app.database.demo_loader import load_demo_snapshot
+from app.database.session import Base, SessionLocal, engine
 from app.models import entities  # noqa: F401
 from app.services.camera_service import camera_manager, ws_hub
 
@@ -112,6 +113,12 @@ async def lifespan(_app: FastAPI):
     validate_production_settings(settings)
 
     Base.metadata.create_all(bind=engine)
+    if settings.auto_load_demo_data:
+        _db = SessionLocal()
+        try:
+            load_demo_snapshot(_db, only_if_empty=True)
+        finally:
+            _db.close()
     ws_hub.set_event_loop(asyncio.get_running_loop())
     logger.info("Worker Safety AI Backend started (environment=%s)", settings.environment)
     try:
