@@ -1,0 +1,16 @@
+# Worker Safety AI — Custom YOLO Dataset Configuration
+# Place real, annotated images inside images/{train,val,test}
+# and matching YOLO-format .txt label files inside labels/{train,val,test}.
+
+path: .
+train: images/train
+val: images/val
+test: images/test
+
+names:
+  0: person
+  1: helmet
+  2: safety_vest
+  3: machinery
+  4: fire
+  5: smoke

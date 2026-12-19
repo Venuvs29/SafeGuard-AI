@@ -1,0 +1,20 @@
+# SafeGuard AI — Dedicated 4-PPE / 9-Class Dataset Configuration
+# Zero images/labels are bundled offline. Populate images/{train,val,test} and
+# matching YOLO-format labels/{train,val,test} from legally licensed datasets
+# before training. See DATASET_PROVENANCE.md for recommended sources & licenses.
+
+path: .
+train: images/train
+val: images/val
+test: images/test
+
+names:
+  0: person
+  1: safety_helmet
+  2: no_helmet
+  3: safety_gloves
+  4: no_gloves
+  5: safety_shoes
+  6: no_safety_shoes
+  7: reflective_safety_jacket
+  8: no_reflective_jacket

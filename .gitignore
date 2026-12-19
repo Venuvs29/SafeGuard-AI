@@ -1,0 +1,49 @@
+# Dependencies
+node_modules/
+backend/.venv/
+.venv/
+
+# Build outputs
+dist/
+dist-ssr/
+*.local
+
+# Environment & Secrets (NEVER commit real env files or credentials)
+.env
+.env.*
+!.env.example
+backend/.env
+backend/.env.*
+!backend/.env.example
+
+# Database files & backups
+backend/*.db
+backend/*.db-wal
+backend/*.db-shm
+backend/backups/
+
+# AI weights & datasets (large / local training artifacts)
+*.pt
+*.onnx
+*.engine
+datasets/**/images/
+datasets/**/labels/
+datasets/**/runs/
+
+# Python caches & testing
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.coverage
+htmlcov/
+
+# Logs & OS junk
+*.log
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+
+# Local PPE test images
+backend/tests/worker_test.webp.jpg
+backend/tests/worker_test_annotated.jpg
