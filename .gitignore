@@ -24,6 +24,7 @@ backend/backups/
 
 # AI weights & datasets (large / local training artifacts)
 *.pt
+!backend/models/ppe_best.pt
 *.onnx
 *.engine
 datasets/**/images/
